@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jamesswitlery.github.io/hthindex-com-cn-2/sitemap.xml
