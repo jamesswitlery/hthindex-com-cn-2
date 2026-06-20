@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>资料索引 · 德州扑克游戏 | 规则、策略与整理笔记</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+      background-color: #f8f6f0;
+      color: #2c2c2c;
+      line-height: 1.7;
+      padding: 0 1.5rem 3rem;
+    }
+
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* hero 横幅 */
+    .hero {
+      background: #ede8dd;
+      padding: 3.5rem 2rem 3rem;
+      margin: 2rem 0 2.5rem;
+      border-left: 6px solid #b5a88c;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #3a3226;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero .sub {
+      font-size: 1rem;
+      color: #6f6453;
+      border-top: 1px solid #cfc5b1;
+      padding-top: 1rem;
+      margin-top: 0.25rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .hero .sub span {
+      background: #e4dccf;
+      padding: 0.15rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+
+    /* 背景说明区块 */
+    .context-box {
+      background: #f2efe7;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2.2rem;
+      border-radius: 2px;
+      border-bottom: 2px solid #d6cebc;
+    }
+
+    .context-box h2 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #4f4637;
+      margin-bottom: 0.8rem;
+    }
+
+    .context-box p {
+      margin-bottom: 0.6rem;
+    }
+
+    .context-box .highlight {
+      background: #fffcf3;
+      padding: 0.6rem 1.2rem;
+      border-left: 4px solid #b39b7a;
+      font-size: 0.95rem;
+      margin: 1rem 0 0.2rem;
+    }
+
+    /* 三段介绍 (杂志风格卡片) */
+    .feature-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .feature-card {
+      background: #fffffffb;
+      padding: 1.8rem 2rem 1.8rem 2.2rem;
+      border-radius: 1px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+      border-left: 1px solid #ddd4c1;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: #3c352a;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px dashed #d5ccba;
+      padding-bottom: 0.2rem;
+      display: inline-block;
+    }
+
+    .feature-card p {
+      margin-top: 0.6rem;
+    }
+
+    .feature-card .ref {
+      background: #f7f4eb;
+      padding: 0.4rem 1rem;
+      font-size: 0.95rem;
+      border-radius: 20px;
+      display: inline-block;
+      margin-top: 0.6rem;
+    }
+
+    /* 引用 / 提示块 */
+    .inset-block {
+      background: #f0ebe0;
+      padding: 1.5rem 2rem;
+      margin: 2.2rem 0 2.5rem;
+      font-size: 0.95rem;
+      border-radius: 1px;
+      color: #3d392f;
+      border-top: 1px solid #d6cdb9;
+      border-bottom: 1px solid #d6cdb9;
+    }
+
+    .inset-block strong {
+      color: #4f3f28;
+    }
+
+    /* FAQ 摘要 (简洁条目) */
+    .faq-mini {
+      margin: 2rem 0 2.2rem;
+      border-top: 1px solid #dad2c0;
+      padding-top: 1.8rem;
+    }
+
+    .faq-mini h4 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #3f382c;
+      margin-bottom: 1rem;
+    }
+
+    .faq-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 0.8rem;
+      align-items: baseline;
+    }
+
+    .faq-item .q {
+      font-weight: 600;
+      color: #4f4433;
+      min-width: 4.5rem;
+      font-size: 0.95rem;
+    }
+
+    .faq-item .a {
+      font-size: 0.95rem;
+      color: #3e3e3e;
+    }
+
+    /* 页尾访问提示 */
+    .footer-note {
+      margin-top: 3rem;
+      padding: 1.8rem 2rem;
+      background: #ede7db;
+      border-left: 6px solid #b5a88c;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-note p {
+      font-size: 1rem;
+      color: #2f2b23;
+      flex: 1;
+    }
+
+    .footer-note .cta-text {
+      font-weight: 600;
+      background: #ffffffd9;
+      padding: 0.3rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      color: #2f2a1e;
+      white-space: nowrap;
+    }
+
+    a {
+      color: #5b4a32;
+      text-decoration: underline;
+      text-underline-offset: 0.15rem;
+      text-decoration-color: #b7ab94;
+      transition: all 0.1s ease;
+    }
+
+    a:hover {
+      color: #221f18;
+      text-decoration-color: #6f5f47;
+    }
+
+    /* 响应式 */
+    @media (max-width: 600px) {
+      body {
+        padding: 0 0.8rem 2rem;
+      }
+      .hero {
+        padding: 2rem 1.2rem;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .feature-card {
+        padding: 1.2rem 1.2rem;
+      }
+      .footer-note {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .faq-item {
+        flex-direction: column;
+        gap: 0.1rem;
+      }
+      .faq-item .q {
+        min-width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- hero 横幅 -->
+  <div class="hero">
+    <h1>资料整理 · 德州扑克游戏</h1>
+    <div class="sub">
+      <span>信息索引·规则概要·策略笔记</span>
+      <span>#扑克文献</span>
+    </div>
+    <p style="margin-top:1.2rem; color:#4b4235; font-size:1rem; max-width:90%;">
+      从牌桌逻辑到概率分布，本文档以杂志专题形式整理与 <a href="https://cn-texasholdem.com">德州扑克游戏</a> 相关的背景、术语、常见场景与信息参考。
+    </p>
+  </div>
+
+  <!-- 背景说明 -->
+  <div class="context-box">
+    <h2>▍背景 · 信息边界</h2>
+    <p>
+      德州扑克（Texas Hold'em）是公共牌类扑克中最具代表性的变体。其核心结构包含底牌、翻牌、转牌、河牌四个下注轮次，玩家的决策基于手牌强度、位置、底池赔率与对手范围推测。本页旨在整理该游戏的基础资料与常见研究角度，不涉及具体策略指导或推广。
+    </p>
+    <div class="highlight">
+      📌 本文聚焦规则解释、术语索引、常见场景分类，所有信息均基于通用扑克理论。对于实战技巧与最新动态，可参考专题网站 <a href="https://cn-texasholdem.com">德州扑克游戏</a> 的资料区。
+    </div>
+  </div>
+
+  <!-- 三段自然介绍 (杂志卡片) -->
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h3>Ⅰ 手牌范围与位置意识</h3>
+      <p>
+        在翻牌前阶段，玩家通常根据位置（早期、中期、后期、盲注位）选择起手牌范围。例如枪口位倾向于高对、A-K同花等强牌；按钮位可适度放宽至同花连张或小对子。位置优势意味着可以在最后行动，获得更多对手信息。<span class="ref">参考 手牌分类</span>
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Ⅱ 公共牌结构与读牌逻辑</h3>
+      <p>
+        翻牌后牌面结构可分为干燥、湿润、对子、连张等多种类型。湿润牌面（如三张同花或顺面）容易形成成牌或听牌，玩家的持续下注频率需相应调整。读牌过程往往结合对手的下注尺度和时间节点，属于经验与概率的交叉领域。
+      </p>
+      <p style="margin-top:0.8rem; color:#5d5545;">
+        有关翻牌结构分类与典型对抗路线，在 <a href="https://cn-texasholdem.com">德州扑克游戏</a> 的策略笔记中有更细化的牌例分析。
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Ⅲ 底池赔率与隐含赔率</h3>
+      <p>
+        底池赔率指当前需要跟注的金额与底池总额的比率，用于判断听牌是否具备数学正期望值。隐含赔率则考虑了后续街未投入的筹码，使得某些听牌（如顺子或同花）在深筹码时更有追注价值。理解这两个概念是进阶的基础。
+      </p>
+    </div>
+  </div>
+
+  <!-- 额外引用提示块 -->
+  <div class="inset-block">
+    <strong>▎资料提示</strong> 本页所涉术语及框架参考自多本扑克理论著作与线上资料库。若需检索更完整的赛事结构、规则细节或概率表格，可直接浏览 <a href="https://cn-texasholdem.com">德州扑克游戏</a> 的信息索引板块。
+  </div>
+
+  <!-- FAQ摘要 (不同于常见问答样式) -->
+  <div class="faq-mini">
+    <h4>▎常见信息摘要</h4>
+    <div class="faq-item">
+      <span class="q">Q: 牌型大小</span>
+      <span class="a">皇家同花顺 > 同花顺 > 四条 > 葫芦 > 同花 > 顺子 > 三条 > 两对 > 一对 > 高牌。</span>
+    </div>
+    <div class="faq-item">
+      <span class="q">Q: 行动选项</span>
+      <span class="a">弃牌 (Fold) / 过牌 (Check) / 跟注 (Call) / 下注 (Bet) / 加注 (Raise)。</span>
+    </div>
+    <div class="faq-item">
+      <span class="q">Q: 位置名称</span>
+      <span class="a">UTG (枪口位) / MP (中位) / CO (关煞位) / BTN (按钮) / SB / BB。</span>
+    </div>
+  </div>
+
+  <!-- 页尾访问提示 -->
+  <div class="footer-note">
+    <p>
+      本文档作为资料索引页，持续收录与 <a href="https://cn-texasholdem.com">德州扑克游戏</a> 相关的规则说明、术语对照及策略笔记。
+    </p>
+    <span class="cta-text">📖 完整资料</span>
+  </div>
+
+  <!-- 极简页脚，不添加多余链接文本 -->
+  <div style="margin-top: 1.5rem; font-size: 0.8rem; color: #8a806e; text-align: right; border-top: 1px solid #e2d9c8; padding-top: 0.8rem;">
+    <span>杂志专题 · 信息整理 · 内容仅供学习参考</span>
+  </div>
+
+</div>
+</body>
+</html>
