@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>德州扑克在线 · 平稳开局</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f5f9fc;
+            color: #1b2b3a;
+            line-height: 1.6;
+            padding: 1.2rem;
+        }
+
+        .wrap {
+            max-width: 1024px;
+            margin: 0 auto;
+        }
+
+        /* 英雄区 */
+        .hero {
+            background: linear-gradient(145deg, #e0f0f5 0%, #c6e2ed 100%);
+            border-radius: 2rem;
+            padding: 2.8rem 2rem 3rem;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 12px 24px -12px rgba(0, 80, 100, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, #62b5c5 0%, transparent 70%);
+            bottom: -60px;
+            right: -40px;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #0f3b47;
+            margin-bottom: 0.6rem;
+            line-height: 1.2;
+            max-width: 85%;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #1f4d5c;
+            max-width: 32em;
+            margin-bottom: 1.8rem;
+        }
+
+        .hero .link-sentence {
+            display: inline-block;
+            background: #ffffffc0;
+            backdrop-filter: blur(4px);
+            padding: 0.8rem 1.6rem;
+            border-radius: 100px;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(0,60,70,0.08);
+            border: 1px solid #b7dae6;
+        }
+
+        .hero .link-sentence a {
+            color: #0e5b6b;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid #6aafc0;
+            transition: border 0.2s;
+        }
+
+        .hero .link-sentence a:hover {
+            border-bottom-color: #0e5b6b;
+        }
+
+        /* 网格卡片区 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2.4rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.6rem;
+            padding: 1.6rem 1.4rem;
+            box-shadow: 0 6px 14px rgba(0, 60, 80, 0.04);
+            border: 1px solid #daecf2;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px -8px rgba(32, 96, 112, 0.12);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #10444f;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .card h3::before {
+            content: "◆";
+            font-size: 0.8rem;
+            color: #3d96aa;
+            opacity: 0.6;
+        }
+
+        .card p {
+            font-size: 0.96rem;
+            color: #2e4d57;
+            margin-bottom: 0.3rem;
+        }
+
+        /* 说明区 — 叙述段落 */
+        .narrative {
+            background: #e5f2f7;
+            border-radius: 1.8rem;
+            padding: 2rem 2rem 2.4rem;
+            margin-bottom: 2.4rem;
+            border-left: 4px solid #479baf;
+        }
+
+        .narrative h2 {
+            font-size: 1.6rem;
+            font-weight: 450;
+            color: #0b3f4b;
+            margin-bottom: 1rem;
+        }
+
+        .narrative p {
+            margin-bottom: 0.9rem;
+            max-width: 46em;
+        }
+
+        .narrative a {
+            color: #117082;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: #7bbdcb;
+            font-weight: 500;
+        }
+
+        .narrative a:hover {
+            color: #05424f;
+        }
+
+        /* FAQ 摘要 — 紧凑 */
+        .faq-summary {
+            background: #ffffffea;
+            border-radius: 1.6rem;
+            padding: 1.8rem 1.8rem 2rem;
+            margin-bottom: 2.6rem;
+            border: 1px solid #cde1e8;
+        }
+
+        .faq-summary h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #0d4452;
+            margin-bottom: 1rem;
+            letter-spacing: 0.01em;
+        }
+
+        .faq-item {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #cde0e8;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 500;
+            color: #1d5868;
+            margin-bottom: 0.2rem;
+            font-size: 0.98rem;
+        }
+
+        .faq-a {
+            color: #385b65;
+            font-size: 0.93rem;
+            padding-left: 0.3rem;
+        }
+
+        /* 底部 */
+        .footer-links {
+            text-align: center;
+            padding: 1.2rem 0 0.8rem;
+            border-top: 1px solid #cde1e8;
+            font-size: 0.9rem;
+            color: #47727e;
+        }
+
+        .footer-links a {
+            color: #106473;
+            text-decoration: none;
+            border-bottom: 1px dotted #7cbaca;
+            margin: 0 0.25rem;
+        }
+
+        .footer-links a:hover {
+            border-bottom-style: solid;
+        }
+
+        .footer-links .dot-sep {
+            margin: 0 0.6rem;
+            color: #9cc2ce;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            body {
+                padding: 0.9rem;
+            }
+            .hero {
+                padding: 2rem 1.2rem 2.5rem;
+                border-radius: 1.6rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+                max-width: 100%;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .narrative {
+                padding: 1.4rem 1.2rem 1.8rem;
+            }
+            .faq-summary {
+                padding: 1.3rem 1rem 1.5rem;
+            }
+            .footer-links {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <!-- hero 区 + 稳定入口自然嵌入 -->
+    <div class="hero">
+        <h1>德州扑克在线 · 一张桌子的安静入口</h1>
+        <p>不需要反复寻找房间，不需要猜测哪个平台还能用。这里是一个稳定的起点，从浏览器就能开始。</p>
+        <div class="link-sentence">
+            <span>如果你想开始一局，试试</span>
+            <a href="https://online-texasholdem.com">德州扑克在线</a>
+            <span>——页面加载后就可以选桌入座。</span>
+        </div>
+    </div>
+
+    <!-- 优势区：网格卡片 -->
+    <div class="card-grid">
+        <div class="card">
+            <h3>直接通过浏览器</h3>
+            <p>不需要下载客户端，不需要注册复杂账号。URL 打开就是牌桌，适合临时起意或固定习惯。</p>
+        </div>
+        <div class="card">
+            <h3>界面干净</h3>
+            <p>没有弹窗广告、没有自动播放的视频。牌桌信息清晰，操作反馈直接，不分散注意力。</p>
+        </div>
+        <div class="card">
+            <h3>节奏由你定</h3>
+            <p>无论是快速几手还是慢慢思考，在线环境不会催促。你可以按自己的习惯打每一圈。</p>
+        </div>
+        <div class="card">
+            <h3>适合反复回来</h3>
+            <p>如果你偶尔需要一局德州扑克，这个入口值得记住。布局稳定，不需要每次重新适应。</p>
+        </div>
+    </div>
+
+    <!-- 说明区：叙事风格，点明页面角色 -->
+    <div class="narrative">
+        <h2>一个入口，仅此而已</h2>
+        <p>这个页面不是为了包装什么新功能，而是想说明一件事：在线上玩德州扑克，起点可以很简单。很多人花时间找房间、比平台、试客户端，结果还没开始就累了。</p>
+        <p><a href="https://online-texasholdem.com">德州扑克在线</a> 提供的是一套直截了当的体验：打开页面，看到牌桌，然后出牌。没有新手引导弹窗，没有强制注册。你只需要关心自己的底牌和公共牌。</p>
+        <p>当然，在线玩牌也需要一点自觉——确认自己所在地区的规则是否允许，以及控制时间。这个页面只是工具，不是承诺。</p>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-summary">
+        <h2>常见疑问 · 简短回答</h2>
+        <div class="faq-item">
+            <div class="faq-q">需要下载或安装什么吗？</div>
+            <div class="faq-a">不需要。所有牌桌逻辑都在网页内完成，浏览器就是客户端。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">有真人玩家还是机器人？</div>
+            <div class="faq-a">以真人玩家为主，部分练习桌可能包含模拟对手，页面会有提示。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">页面偶尔打不开怎么办？</div>
+            <div class="faq-a">先检查网络连接，或者等几分钟再试。如果是维护时段，通常很快恢复。</div>
+        </div>
+        <div class="faq-item" style="border-bottom: none;">
+            <div class="faq-q">是否支持手机？</div>
+            <div class="faq-a">支持现代手机浏览器，界面会自适应屏幕宽度，操作以触控为主。</div>
+        </div>
+    </div>
+
+    <!-- 底部链接区 -->
+    <div class="footer-links">
+        <span>稳定入口</span>
+        <span class="dot-sep">·</span>
+        <a href="https://online-texasholdem.com">德州扑克在线</a>
+        <span class="dot-sep">·</span>
+        <span>页面说明 · 无诱导内容</span>
+    </div>
+</div>
+</body>
+</html>
